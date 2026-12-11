@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  author: Simppa Akaslompolo <simppa.akaslompolo@aalto.fi>
+  description: Set up bmc/idrac/ilo settings
+  company: Aalto Scientific Computing.
+  license: LGPLv3
+dependencies: []

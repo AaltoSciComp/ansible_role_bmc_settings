@@ -1,0 +1,45 @@
+---
+
+- name: Check required BMC settings
+  ansible.builtin.assert:
+    that:
+      - bmc_ip is defined
+      - bmc_ip | length > 0
+      - bmc_ntp_servers is defined
+      - bmc_ntp_servers | length > 0
+      - bmc_username is defined
+      - bmc_password is defined
+
+- name: Configure BMC NTP using Redfish
+  community.general.redfish_config:
+    category: Manager
+    command:
+      - SetNetworkProtocols
+    network_protocols:
+      NTP:
+        ProtocolEnabled: true
+        NTPServers: "{{ bmc_ntp_servers }}"
+    baseuri: "{{ bmc_ip }}"
+    username: "{{ bmc_username }}"
+    password: "{{ bmc_password }}"
+  delegate_to: localhost
+  when: bmc_protocol | lower == 'redfish'
+  no_log: false
+
+
+
+- name: Configure BMC NTP using iDRAC Redfish
+  community.general.idrac_redfish_config:
+    category: Manager
+    command: SetManagerAttributes
+    resource_id: "{{ bmc_resource_id }}"
+    manager_attributes:
+      NTPConfigGroup.1.NTPEnable: "Enabled"
+      NTPConfigGroup.1.NTP1: "{{ bmc_ntp_servers[0] }}"
+    baseuri: "{{ bmc_ip }}"
+    username: "{{ bmc_username }}"
+    password: "{{ bmc_password }}"
+#    validate_certs: "{{ bmc_validate_certs }}"
+  delegate_to: localhost
+  when: bmc_protocol | lower == 'idracredfish'
+  no_log: false

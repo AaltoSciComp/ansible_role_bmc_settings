@@ -1,0 +1,13 @@
+---
+# Disable only if the control node cannot validate the BMC certificate.
+bmc_validate_certs: true
+
+bmc_ntp_servers:
+  - time.google.com
+
+bmc_protocol: "none" # idracredfish, redfish
+
+bmc_username: "bmc_username"
+bmc_password: "bmc_password"
+
+bmc_resource_id: "iDRAC.Embedded.1"
